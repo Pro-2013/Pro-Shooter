@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northline | Business Consulting</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0d2038;
+            --blue: #1766d4;
+            --light: #eef3f9;
+            --text: #26374b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f9fc;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #dce3ed;
+        }
+
+        nav {
+            width: 90%;
+            max-width: 1440px;
+            margin: auto;
+            padding: 18px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 29px;
+            font-weight: bold;
+            letter-spacing: -1.5px;
+            color: var(--navy);
+        }
+
+        .mark {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            background: var(--navy);
+            color: white;
+            border-radius: 8px;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 22px;
+            background: var(--blue);
+            color: white;
+            font-weight: bold;
+            border-radius: 7px;
+        }
+
+        .button:hover {
+            background: #104da6;
+        }
+
+        .hero {
+            background: var(--navy);
+            color: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 68vh;
+        }
+
+        .hero-copy {
+            padding: 10% 9% 10% 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .label {
+            color: #2878d8;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero .label {
+            color: #86c2ff;
+        }
+
+        h1 {
+            font-size: clamp(49px, 6.5vw, 100px);
+            line-height: 1.02;
+            letter-spacing: -0.065em;
+            margin: 22px 0;
+        }
+
+        .hero-copy p:not(.label) {
+            color: #c1d2e6;
+            font-size: 19px;
+            max-width: 500px;
+        }
+
+        .hero-copy .button {
+            margin-top: 24px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .expertise-bar {
+            background: #e6edf6;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 20px 5%;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        section {
+            width: 90%;
+            max-width: 1440px;
+            margin: auto;
+            padding: 70px 0;
+        }
+
+        h2 {
+            font-size: clamp(36px, 4.5vw, 68px);
+            color: var(--navy);
+            line-height: 1.1;
+            letter-spacing: -0.055em;
+            margin: 12px 0 25px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service {
+            padding: 26px;
+            background: white;
+            border: 1px solid #d7e1ed;
+            border-radius: 15px;
+        }
+
+        .number {
+            display: inline-block;
+            color: var(--blue);
+            background: #e4efff;
+            font-weight: bold;
+            padding: 7px 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 25px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 5%;
+            border-top: 1px solid #d7e1ed;
+        }
+
+        .about img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        details {
+            border-bottom: 1px solid #d7e1ed;
+            padding: 18px 0;
+        }
+
+        summary {
+            color: var(--navy);
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        details p {
+            margin-top: 12px;
+        }
+
+        .cta {
+            background: var(--navy);
+            color: white;
+            padding: clamp(25px, 5vw, 70px);
+            border-radius: 20px;
+            margin-bottom: 60px;
+        }
+
+        .cta h2 {
+            color: white;
+        }
+
+        .cta .button {
+            margin-top: 20px;
+        }
+
+        footer {
+            padding: 25px;
+            background: var(--navy);
+            color: white;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .hero, .service-grid, .about {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-copy {
+                padding: 45px 5%;
+            }
+
+            .hero-image img {
+                min-height: 250px;
+                max-height: 350px;
+            }
+
+            .about {
+                gap: 25px;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+
+            <a class="brand" href="#home">
+                <span class="mark">N</span>
+                Northline
+            </a>
+
+            <div class="links">
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a class="button" href="#contact">Contact ↗</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="hero" id="home">
+
+            <div class="hero-copy">
+
+                <p class="label">Business Consulting</p>
+
+                <h1>Strategy for what's next.</h1>
+
+                <p>
+                    Northline helps growing businesses
+                    develop clear strategies, strengthen
+                    their brands, and plan for expansion.
+                </p>
+
+                <a class="button" href="#services">
+                    Explore Our Services ↗
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=85"
+                    alt="Modern glass office towers"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="expertise-bar">
+            <span>01 / Strategy</span>
+            <span>02 / Brand Consulting</span>
+            <span>03 / Research</span>
+        </div>
+
+        <section id="services">
+
+            <p class="label">Our Expertise</p>
+
+            <h2>What we do.</h2>
+
+            <div class="service-grid">
+
+                <article class="service">
+                    <span class="number">01</span>
+
+                    <h3>Business Strategy</h3>
+
+                    <p>
+                        Develop a clear roadmap for growth,
+                        operations, and long-term planning.
+                    </p>
+                </article>
+
+                <article class="service">
+                    <span class="number">02</span>
+
+                    <h3>Brand Consulting</h3>
+
+                    <p>
+                        Define your brand identity and
+                        communicate your business value.
+                    </p>
+                </article>
+
+                <article class="service">
+                    <span class="number">03</span>
+
+                    <h3>Market Research</h3>
+
+                    <p>
+                        Understand your audience and
+                        identify opportunities for growth.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="about" id="about">
+
+            <div>
+
+                <p class="label">About Northline</p>
+
+                <h2>Built around your business.</h2>
+
+                <p>
+                    Northline is a consulting concept
+                    focused on practical strategy,
+                    clear communication, and business planning.
+                </p>
+
+            </div>
+
+            <img
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&q=85"
+                alt="Modern professional office interior"
+            >
+
+        </section>
+
+        <section>
+
+            <p class="label">Our Process</p>
+
+            <h2>How we work.</h2>
+
+            <details>
+                <summary>01 — Discovery</summary>
+                <p>
+                    We learn about your business,
+                    audience, challenges, and goals.
+                </p>
+            </details>
+
+            <details>
+                <summary>02 — Strategy</summary>
+                <p>
+                    We develop a practical plan based
+                    on your priorities and opportunities.
+                </p>
+            </details>
+
+            <details>
+                <summary>03 — Implementation</summary>
+                <p>
+                    We outline the next steps and
+                    help organize the work ahead.
+                </p>
+            </details>
+
+        </section>
+
+        <section class="cta" id="contact">
+
+            <p class="label">Start a Conversation</p>
+
+            <h2>Let's plan your next move.</h2>
+
+            <p>
+                Explore our consulting services
+                and review the project process above.
+            </p>
+
+            <a class="button" href="#services">
+                Review Services ↑
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © Northline · Business Consulting Concept
+    </footer>
+
+</body>
+</html>

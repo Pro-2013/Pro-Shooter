@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saffron Table | Fine Dining</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #f6efe3;
+            --wine: #491a26;
+            --gold: #b88b50;
+            --text: #322720;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            background: var(--wine);
+            color: var(--cream);
+        }
+
+        nav {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            letter-spacing: -1.5px;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+
+        .nav-button {
+            padding: 10px 18px;
+            border: 1px solid #d2ad79;
+            border-radius: 30px;
+        }
+
+        .hero {
+            min-height: 76vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            background:
+                linear-gradient(
+                    90deg,
+                    #210d15ed,
+                    #210d1588,
+                    #210d1522
+                ),
+                url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=2000&q=85")
+                center / cover;
+        }
+
+        .hero-content {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 80px 0;
+        }
+
+        .label {
+            color: #d9b178;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+        }
+
+        h1 {
+            max-width: 800px;
+            font-size: clamp(55px, 8vw, 120px);
+            line-height: 1;
+            letter-spacing: -0.06em;
+            margin: 22px 0;
+        }
+
+        h1 em {
+            color: #e3bd85;
+            font-weight: normal;
+        }
+
+        .hero-content p:not(.label) {
+            max-width: 480px;
+            font-size: 19px;
+            color: #f4e6d4;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 26px;
+            background: #dfb780;
+            color: #301822;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #f4d5a8;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--wine);
+            color: var(--cream);
+            padding: 20px 5%;
+            font-size: 14px;
+        }
+
+        section {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 80px 0;
+        }
+
+        section .label {
+            color: #80552b;
+        }
+
+        h2 {
+            font-size: clamp(40px, 5vw, 75px);
+            line-height: 1.1;
+            letter-spacing: -0.05em;
+            color: var(--wine);
+            margin: 12px 0 25px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .dish {
+            overflow: hidden;
+            border: 1px solid #ddcfbb;
+            border-radius: 16px;
+            background: #fff9ef;
+        }
+
+        .dish img {
+            width: 100%;
+            height: 220px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .dish-content {
+            padding: 22px;
+        }
+
+        .dish h3 {
+            font-size: 26px;
+            color: var(--wine);
+        }
+
+        .price {
+            font-weight: bold;
+            color: #80552b;
+            margin-top: 15px;
+        }
+
+        .story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 5%;
+            border-top: 1px solid #ddcfbb;
+        }
+
+        .story img {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        #visit {
+            text-align: center;
+            border-top: 1px solid #ddcfbb;
+        }
+
+        footer {
+            padding: 25px;
+            background: var(--wine);
+            color: var(--cream);
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .menu-grid, .story {
+                grid-template-columns: 1fr;
+            }
+
+            .story {
+                gap: 25px;
+            }
+
+            .hero {
+                min-height: 65vh;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a class="logo" href="#home">Saffron Table</a>
+
+            <div class="links">
+                <a href="#menu">The Menu</a>
+                <a href="#story">Our Story</a>
+                <a class="nav-button" href="#visit">Visit Us ↗</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="hero" id="home">
+            <div class="hero-content">
+
+                <p class="label">Seasonal Fine Dining</p>
+
+                <h1>Good food. <em>Beautiful moments.</em></h1>
+
+                <p>
+                    Discover a dining experience inspired by
+                    fresh ingredients, seasonal flavors,
+                    and the art of sharing a meal.
+                </p>
+
+                <a class="button" href="#menu">
+                    Explore Our Menu ↗
+                </a>
+
+            </div>
+        </div>
+
+        <div class="details">
+            <span>✦ Seasonal Ingredients</span>
+            <span>✦ Chef Curated Menu</span>
+            <span>✦ Fine Dining</span>
+        </div>
+
+        <section id="menu">
+
+            <p class="label">From the Kitchen</p>
+            <h2>Chef's Selection</h2>
+
+            <div class="menu-grid">
+
+                <article class="dish">
+                    <img
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900&q=85"
+                        alt="A colorful bowl of food"
+                    >
+
+                    <div class="dish-content">
+                        <h3>Harvest Bowl</h3>
+                        <p>
+                            Seasonal vegetables with grains,
+                            fresh herbs and lemon dressing.
+                        </p>
+                        <p class="price">$18</p>
+                    </div>
+                </article>
+
+                <article class="dish">
+                    <img
+                        src="https://images.unsplash.com/photo-1473093295043-cdd812dba5c3?w=900&q=85"
+                        alt="Fresh pasta with herbs"
+                    >
+
+                    <div class="dish-content">
+                        <h3>Garden Pasta</h3>
+                        <p>
+                            Fresh pasta with aromatic herbs
+                            and a rich seasonal sauce.
+                        </p>
+                        <p class="price">$24</p>
+                    </div>
+                </article>
+
+                <article class="dish">
+                    <img
+                        src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=85"
+                        alt="A fresh restaurant meal"
+                    >
+
+                    <div class="dish-content">
+                        <h3>Saffron Special</h3>
+                        <p>
+                            A colorful chef's selection
+                            of seasonal ingredients.
+                        </p>
+                        <p class="price">$29</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="story" id="story">
+
+            <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=85"
+                alt="Warm restaurant interior"
+            >
+
+            <div>
+                <p class="label">Our Philosophy</p>
+                <h2>Welcome to our table.</h2>
+
+                <p>
+                    Saffron Table is a dining concept built
+                    around warmth, thoughtful food, and
+                    memorable experiences.
+                </p>
+
+                <p>
+                    Our menu celebrates fresh ingredients
+                    and the simple pleasure of gathering
+                    around a table.
+                </p>
+            </div>
+
+        </section>
+
+        <section id="visit">
+            <p class="label">Plan Your Visit</p>
+            <h2>Opening Hours</h2>
+            <p>Monday – Friday · 11 AM – 9 PM</p>
+            <p>Saturday – Sunday · 12 PM – 10 PM</p>
+        </section>
+
+    </main>
+
+    <footer>
+        © Saffron Table · Restaurant Concept
+    </footer>
+
+</body>
+</html>
