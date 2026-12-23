@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Pro Shooter</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a class="brand" href="index.html">
+                <span class="brand-icon">PS</span>
+                Pro Shooter
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="about.html">About</a>
+                <a class="contact-link active" href="contact.html">
+                    Contact ↗
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="contact-page">
+
+        <section class="contact-hero">
+
+            <p class="eyebrow">PRO SHOOTER / CONTACT</p>
+
+            <h1>Let's <span>connect.</span></h1>
+
+            <p class="intro">
+                Have a business website project?
+                Send your requirements and let's discuss
+                your next step.
+            </p>
+
+        </section>
+
+        <section class="contact-layout">
+
+            <div class="contact-info">
+
+                <p class="eyebrow">GET IN TOUCH</p>
+
+                <h2>Start your project.</h2>
+
+                <p>
+                    Whether you need a new website,
+                    a business landing page, or a redesign,
+                    tell me what you're looking for.
+                </p>
+
+                <div class="contact-detail">
+
+                    <span>BUSINESS EMAIL</span>
+
+                    <a href="mailto:tonadabiodun@gmail.com">
+                        tonadabiodun@gmail.com
+                    </a>
+
+                </div>
+
+                <div class="contact-detail">
+
+                    <span>WHAT TO INCLUDE</span>
+
+                    <ul>
+                        <li>Your business name</li>
+                        <li>The type of website you need</li>
+                        <li>Your preferred timeline</li>
+                        <li>Your project budget, if known</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <form
+                id="contactForm"
+                class="contact-form"
+                action="https://formspree.io/f/xpproljr"
+                method="POST"
+            >
+
+                <p class="eyebrow">PROJECT ENQUIRY</p>
+
+                <h2>Request a Quote</h2>
+
+                <label for="clientName">Your Name</label>
+
+                <input
+                    type="text"
+                    id="clientName"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="clientEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="clientEmail"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="service">Service Needed</label>
+
+                <select id="service" name="service" required>
+
+                    <option value="">Select a service</option>
+                    <option>Web Design</option>
+                    <option>Web Development</option>
+                    <option>Website Redesign</option>
+                    <option>Online Store</option>
+                    <option>Other</option>
+
+                </select>
+
+                <label for="budget">Project Budget</label>
+
+                <input
+                    type="text"
+                    id="budget"
+                    name="budget"
+                    placeholder="Enter your budget or leave blank"
+                >
+
+                <label for="message">Project Details</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="6"
+                    placeholder="Tell me about your business and website idea..."
+                    required
+                ></textarea>
+
+                <button class="primary" type="submit">
+                    Send Enquiry ↗
+                </button>
+
+                <p id="formStatus" role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+ <div class="contact-detail">
+    <span>WHATSAPP</span>
+
+    <a
+        class="whatsapp-button"
+        href="https://wa.me/2348142489301?text=Hello%20Pro%20Shooter%2C%20I%20would%20like%20to%20discuss%20a%20website%20project."
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Chat on WhatsApp ↗
+    </a>
+ </div>
+
+    <footer>
+
+        <p>© <span id="year"></span> Pro Shooter</p>
+
+        <p>
+            <a href="mailto:tonadabiodun@gmail.com">
+                tonadabiodun@gmail.com
+            </a>
+        </p>
+
+        <a href="index.html">Back to Home ↑</a>
+
+    </footer>
+   
+
+</body>
+</html>
